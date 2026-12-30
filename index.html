@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shipwrecked Sailor — vocalization workbench</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="title-block">
+    <h1>The Shipwrecked Sailor</h1>
+    <p class="sub">Vocalized analysis · <span id="progress-text">loading…</span> · <span id="changes"></span></p>
+    <div class="progress"><div id="progress-bar"></div></div>
+  </div>
+  <div class="actions">
+    <button id="btn-export" class="primary">Export JSON</button>
+    <label class="btn" for="file-import">Import JSON</label>
+    <input type="file" id="file-import" accept=".json,application/json" hidden>
+    <button id="btn-reset">Discard edits</button>
+  </div>
+</header>
+
+<div id="status" class="status" hidden></div>
+
+<div class="layout">
+  <main>
+    <div class="main-tools">
+      <label>Show
+        <select id="filter-status">
+          <option value="all">All sentences</option>
+          <option value="todo">Sentences with unvocalized forms</option>
+          <option value="done">Fully vocalized sentences</option>
+        </select>
+      </label>
+      <label>Go to
+        <select id="jump"><option value="">choose a sentence…</option></select>
+      </label>
+    </div>
+    <div id="text"></div>
+  </main>
+
+  <aside class="side">
+    <section class="search-box">
+      <input id="q" type="search" placeholder="Search a form, vocalization, hieroglyph or tag…" autocomplete="off">
+      <div class="row">
+        <select id="mode" aria-label="Search in">
+          <option value="any">Any field</option>
+          <option value="translit">Transliteration</option>
+          <option value="vocal">Vocalization</option>
+          <option value="glyph">Hieroglyphs</option>
+          <option value="tag">Grammatical tag</option>
+        </select>
+        <label><input type="checkbox" id="inc-text"> also translations &amp; notes</label>
+      </div>
+    </section>
+
+    <section>
+      <h3 id="summary">Results</h3>
+      <div id="forms" class="chips"></div>
+    </section>
+
+    <section id="sentences"></section>
+
+    <section>
+      <h3>Grammatical tags</h3>
+      <div id="tag-chips" class="chips"></div>
+    </section>
+  </aside>
+</div>
+
+<datalist id="tag-list"></datalist>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
