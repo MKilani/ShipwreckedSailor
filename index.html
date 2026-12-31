@@ -19,6 +19,7 @@
     <button id="btn-export" class="primary">Export JSON</button>
     <label class="btn" for="file-import">Import JSON</label>
     <input type="file" id="file-import" accept=".json,application/json" hidden>
+    <button id="btn-stress" title="Switch the right panel between search and stress count">Stress count</button>
     <button id="btn-reset">Discard edits</button>
   </div>
 </header>
@@ -43,6 +44,7 @@
   </main>
 
   <aside class="side">
+    <div id="search-panel">
     <section class="search-box">
       <input id="q" type="search" placeholder="Search a form, vocalization, hieroglyph or tag…" autocomplete="off">
       <div class="row">
@@ -68,6 +70,8 @@
       <h3>Grammatical tags</h3>
       <div id="tag-chips" class="chips"></div>
     </section>
+    </div>
+    <div id="stress-panel" hidden></div>
   </aside>
 </div>
 

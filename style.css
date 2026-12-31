@@ -138,3 +138,16 @@ body.locked #status { display: none !important; }
 
 .dlg-inst{border-bottom:1px solid var(--line);padding:6px 0 4px}
 .dlg-inst .pop-inst{border-top:none;padding:4px 0 6px}
+
+/* stress panel */
+.stress-sum{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.stress-list{display:flex;flex-direction:column;gap:2px}
+.stress-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer}
+.stress-row:hover{background:#fff;border-color:var(--line)}
+.stress-i{color:var(--muted);font-size:12px;min-width:22px;text-align:right}
+.stress-row .lbl{min-width:52px}
+.stress-g{font-family:"Noto Sans Egyptian Hieroglyphs",serif;font-size:13px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.stress-u{font-size:11px;color:#8a4a00;background:#fff4e5;border-radius:99px;padding:1px 6px;white-space:nowrap}
+.stress-n{font-weight:600;min-width:26px;text-align:right}
+.stress-bar{height:6px;background:var(--accent);border-radius:3px;opacity:.6;min-width:0}
+.stress-back{margin-top:12px}

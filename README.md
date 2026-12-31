@@ -49,6 +49,10 @@ your vocalized analysis of the Shipwrecked Sailor. It runs on GitHub Pages.
   tags, the extra note line under a form, the hieroglyph line of a sentence,
   translations, vocabulary and notes. Add or delete forms and notes with the
   dashed buttons. Edited forms turn green.
+- **Stress count** (top bar): switches the right panel to a list of all verses in order,
+  each with the number of stressed syllables (acute accents ́ in the vocalization) and
+  how many of its forms are still unvocalized. Click a verse to go to it; click
+  *Search panel* to return.
 - **Show** (above the text): filter to sentences that still need vocalization.
 - Your edits are saved automatically in the browser you are using. A yellow banner
   reminds you that they are not yet in the repository.

@@ -644,6 +644,7 @@ function refresh() {
   buildMeanings();
   reconcile();
   buildLemmaIndex();
+  if (!$("stress-panel").hidden) renderStress();
   for (const e of tokIndex.values()) {
     e.card.classList.toggle("changed", tokChanged(e.tok));
     updateFooter(e);
@@ -871,6 +872,42 @@ function updateTagChips() {
   );
 }
 
+/* ---------- stress panel ---------- */
+
+// stressed syllables = combining acute accents (U+0301) in the vocalization
+const stressOf = (v) => (v || "").normalize("NFD").split("\u0301").length - 1;
+
+function showStress(on) {
+  $("search-panel").hidden = on;
+  $("stress-panel").hidden = !on;
+  $("btn-stress").textContent = on ? "Search panel" : "Stress count";
+  if (on) renderStress();
+}
+
+function renderStress() {
+  const rows = DATA.sections.map((s, i) => {
+    const n = s.tokens.reduce((sum, t) => sum + stressOf(t.vocal), 0);
+    const unvocalized = s.tokens.filter((t) => !(t.vocal || "").trim()).length;
+    return el(
+      "button",
+      { class: "stress-row", onclick: () => jumpTo(s.id), title: "Show this verse" },
+      el("span", { class: "stress-i" }, String(i + 1)),
+      el("span", { class: "lbl" }, labelOf(s)),
+      el("span", { class: "stress-g" }, s.glyphs),
+      unvocalized ? el("span", { class: "stress-u", title: "forms without vocalization" }, `${unvocalized} open`) : null,
+      el("span", { class: "stress-n", title: "stressed syllables" }, String(n)),
+      el("span", { class: "stress-bar", style: `width:${Math.min(n, 12) * 6}px` })
+    );
+  });
+  const total = DATA.sections.reduce((sum, s) => sum + s.tokens.reduce((a, t) => a + stressOf(t.vocal), 0), 0);
+  $("stress-panel").replaceChildren(
+    el("h3", {}, "Stressed syllables per verse"),
+    el("p", { class: "stress-sum" }, `${total} stressed syllables in ${DATA.sections.length} verses (marked ́ in the vocalization). “open” = forms still without vocalization.`),
+    el("div", { class: "stress-list" }, rows),
+    el("button", { class: "stress-back", onclick: () => showStress(false) }, "← Back to search")
+  );
+}
+
 /* ---------- navigation ---------- */
 
 function jumpTo(sid) {
@@ -985,6 +1022,7 @@ async function init() {
   $("btn-export").addEventListener("click", exportJSON);
   $("file-import").addEventListener("change", importJSON);
   $("btn-reset").addEventListener("click", resetAll);
+  $("btn-stress").addEventListener("click", () => showStress($("stress-panel").hidden));
   $("dlg").addEventListener("click", (e) => {
     if (e.target === $("dlg")) $("dlg").close();
   });
