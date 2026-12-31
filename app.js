@@ -27,6 +27,7 @@ const origSec = new Map();    // section id -> original section
 const tokIndex = new Map();   // token id -> { tok, sec, card, foot, gl }
 const secUI = new Map();      // section id -> { node, badge }
 const lemmaIndex = new Map(); // lemma id -> tokens in document order
+const SEC_OF = new Map();     // token id -> its sentence
 const MEAN = new Map();       // token id -> meaning from the vocabulary (or null)
 let saveT = null, searchT = null, toastT = null;
 
@@ -150,8 +151,7 @@ function tokChanged(t) {
   if (!o) return true;
   return (
     ["glyph", "translit", "vocal", "tags"].some((k) => (o[k] || "") !== (t[k] || "")) ||
-    (o.extra || []).join("|") !== (t.extra || []).join("|") ||
-    (o.lemma || null) !== (t.lemma || null)
+    (o.extra || []).join("|") !== (t.extra || []).join("|")
   );
 }
 
@@ -227,10 +227,14 @@ function reconcile() {
 
 function buildLemmaIndex() {
   lemmaIndex.clear();
-  for (const t of allTokens())
-    if (t.lemma) {
-      if (!lemmaIndex.has(t.lemma)) lemmaIndex.set(t.lemma, []);
-      lemmaIndex.get(t.lemma).push(t);
+  SEC_OF.clear();
+  for (const s of DATA.sections)
+    for (const t of s.tokens) {
+      SEC_OF.set(t.id, s);
+      if (t.lemma) {
+        if (!lemmaIndex.has(t.lemma)) lemmaIndex.set(t.lemma, []);
+        lemmaIndex.get(t.lemma).push(t);
+      }
     }
 }
 
@@ -401,18 +405,46 @@ function renderGroup(lid, open = false) {
 function openPop(t, anchor, s) {
   const pop = $("pop");
   const m = meaningOf(t);
-  const n = mates(t).length;
+  const instances = t.lemma ? lemmaIndex.get(t.lemma) || [t] : [t];
+  const others = instances.length - 1;
   const linkText = !keyOf(t)
     ? "Cannot be linked: no transliteration or vocabulary entry."
-    : n
-      ? `Linked with ${n} other form${n === 1 ? "" : "s"} (same transliteration, tags and meaning).`
-      : "Alone: no other form has the same transliteration, tags and meaning.";
+    : others
+      ? `${instances.length} attestations of this form (same transliteration, tags and meaning).`
+      : "Only attestation: no other form has the same transliteration, tags and meaning.";
 
-  const actions = [];
-  if (s) actions.push(el("button", { onclick: () => { closePop(); jumpTo(s.id); } }, "Show in text"));
-  if (n) actions.push(el("button", { onclick: () => { closePop(); renderGroup(t.lemma, true); } }, "Linked forms"));
+  // one block per attestation: its whole verse, transliterations and vocalizations
+  const blocks = instances.map((inst) => {
+    const sec = SEC_OF.get(inst.id) || s;
+    const here = inst === t;
+    const translation = sec.paragraphs.find((p) => p.kind === "translation");
+    return el(
+      "div",
+      { class: "pop-inst" + (here ? " here" : "") },
+      el(
+        "div",
+        { class: "pop-inst-head" },
+        el("button", { class: "lk-badge", onclick: () => { closePop(); jumpTo(sec.id); } }, labelOf(sec)),
+        here ? el("span", { class: "pop-here" }, "this form") : null,
+        el("span", { class: "pop-inst-g" }, sec.glyphs)
+      ),
+      el(
+        "div",
+        { class: "pop-verse" },
+        sec.tokens.map((x) =>
+          el(
+            "span",
+            { class: "pop-tok" + (x === inst ? " on" : "") },
+            x.translit || "—",
+            el("small", {}, x.vocal || "·")
+          )
+        )
+      ),
+      translation ? el("div", { class: "pop-tr-line" }, translation.text) : null
+    );
+  });
 
-  pop.replaceChildren(
+  const parts = [
     el(
       "div",
       { class: "pop-head" },
@@ -422,8 +454,11 @@ function openPop(t, anchor, s) {
     el("div", { class: "pop-meaning" }, m || "No vocabulary entry for this form in its sentence."),
     el("div", { class: "pop-tags" }, t.tags || "—"),
     el("div", { class: "pop-link" }, linkText),
-    el("div", { class: "pop-actions" }, actions)
-  );
+  ];
+  if (instances.length > 1) parts.push(el("h4", {}, "Attestations"), ...blocks);
+  if (t.lemma && instances.length > 1)
+    parts.push(el("div", { class: "pop-actions" }, el("button", { onclick: () => { closePop(); renderGroup(t.lemma, true); } }, "Edit as group")));
+  pop.replaceChildren(...parts);
   pop.hidden = false;
   const r = anchor.getBoundingClientRect();
   const w = pop.offsetWidth, h = pop.offsetHeight;

@@ -32,7 +32,9 @@ your vocalized analysis of the Shipwrecked Sailor. It runs on GitHub Pages.
 - **Grammatical tags**: the chips list every tag with its frequency; click one to
   see all forms carrying it (e.g. `PASS`, `M.SG`, `PRON-SFX`).
 - **Meaning window**: click the gloss line under a form (or a form in the search
-  results) to see its full meaning, tags, vocalization and link status.
+  results) to see its meaning, tags, vocalization and link status, and every other
+  attestation of the same form, each with its whole verse (transliterations and
+  vocalizations). Click a verse's label to go to that sentence.
 - **Linked forms**: forms with the same transliteration, the same grammatical tags
   and the same meaning (from the vocabulary line of their sentence) form one link group.
   The `⇄ n` button opens the group. The groups are recomputed after every edit:
