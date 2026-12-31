@@ -1,20 +1,36 @@
 /* The Shipwrecked Sailor — vocalization workbench
- * Plain JavaScript, no build step. Data lives in data/shipwrecked.json.
- * Edits are kept in this browser (localStorage) until you click "Export JSON",
- * which downloads the full updated file to commit back to the repository.
+ * Plain JavaScript, no build step. Data lives in data/shipwrecked.json and the
+ * mode (editable or locked) in config.json.
+ *
+ * Each form is matched to its entry in its sentence's "Vocabulary:" line, which
+ * gives its meaning. Forms with the same transliteration, the same grammatical
+ * tags and the same meaning belong to one link group (they share a `lemma` id).
+ * The groups are recomputed after every edit:
+ *   - a form that no longer matches its group leaves it,
+ *   - a form that matches another group joins it, and two unlinked forms that
+ *     match each other form a new group.
+ * Transliteration and vocalization of a linked form apply to its whole group.
+ * Vocalizations are never overwritten by a join; differences are shown as conflicts.
+ *
+ * Edits stay in this browser (localStorage) until "Export JSON" downloads the file.
  */
 const LS_KEY = "shipwreck-workbench-v1";
 const $ = (id) => document.getElementById(id);
+const FIELD_CLASS = { glyph: "f-g", translit: "f-tr", vocal: "f-vo" };
+const PLACEHOLDERS = new Set(["", "—", "-"]);
 
-let DATA = null;            // working copy (what you edit)
-let ORIG = null;            // published copy (from the repo), used to show changes
-const origTok = new Map();  // token id -> original token
-const origSec = new Map();  // section id -> original section
-const tokIndex = new Map(); // token id -> { tok, sec, card }
-const secUI = new Map();    // section id -> { node, badge }
+let DATA = null;              // working copy
+let ORIG = null;              // published copy from the repository
+let LOCKED = false;           // read-only mode from config.json
+const origTok = new Map();    // token id -> original token
+const origSec = new Map();    // section id -> original section
+const tokIndex = new Map();   // token id -> { tok, sec, card, foot, gl }
+const secUI = new Map();      // section id -> { node, badge }
+const lemmaIndex = new Map(); // lemma id -> tokens in document order
+const MEAN = new Map();       // token id -> meaning from the vocabulary (or null)
 let saveT = null, searchT = null, toastT = null;
 
-/* ---------- small helpers ---------- */
+/* ---------- helpers ---------- */
 
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
@@ -33,9 +49,13 @@ function el(tag, props = {}, ...kids) {
   return n;
 }
 
-const clone = (o) => JSON.parse(JSON.stringify(o));
+// in locked mode, every input is read-only
+const ro = (node) => {
+  if (LOCKED) node.readOnly = true;
+  return node;
+};
 
-// lowercase and strip combining diacritics, so "ḏd" matches "dd"
+const clone = (o) => JSON.parse(JSON.stringify(o));
 const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 function hasText(field, ql, qn) {
@@ -43,9 +63,24 @@ function hasText(field, ql, qn) {
   return field.toLowerCase().includes(ql) || norm(field).includes(qn);
 }
 
-// grammatical atoms of a tag string, e.g. "NOUN:M.SG" -> ["NOUN", "M", "SG"]
 function atoms(tags) {
   return (tags || "").toUpperCase().split(/[:+\/.\s]+/).filter(Boolean);
+}
+
+function labelOf(s) {
+  return s.variant > 1 ? `${s.label} (${s.variant})` : s.label;
+}
+
+function sectionStats(s) {
+  const total = s.tokens.length;
+  const done = s.tokens.filter((t) => t.vocal && t.vocal.trim()).length;
+  return { total, done };
+}
+
+function allTokens() {
+  const out = [];
+  for (const s of DATA.sections) for (const t of s.tokens) out.push(t);
+  return out;
 }
 
 function toast(msg) {
@@ -54,6 +89,49 @@ function toast(msg) {
   t.hidden = false;
   clearTimeout(toastT);
   toastT = setTimeout(() => (t.hidden = true), 4500);
+}
+
+/* ---------- vocabulary: glyph -> meaning ---------- */
+
+// Same rules as tools/vocab.py
+const gkey = (s) => (s || "").replace(/[\s\u200b\u200c\u200d\ufeff]/g, "");
+
+function parseVocab(text) {
+  const body = (text || "").replace(/^\s*Vocabulary\s*:\s*/, "");
+  const out = [];
+  for (const chunk0 of body.split(/\s;\s*/)) {
+    const chunk = chunk0.trim().replace(/^;+|;+$/g, "").trim();
+    const i = chunk.indexOf(" = ");
+    if (!chunk || i < 0) continue;
+    out.push([chunk.slice(0, i).trim(), chunk.slice(i + 3).trim()]);
+  }
+  return out;
+}
+
+function vocabMap(s) {
+  const m = new Map();
+  for (const p of s.paragraphs)
+    if (p.kind === "vocabulary")
+      for (const [g, mean] of parseVocab(p.text)) if (!m.has(gkey(g))) m.set(gkey(g), mean);
+  return m;
+}
+
+function buildMeanings() {
+  MEAN.clear();
+  for (const s of DATA.sections) {
+    const m = vocabMap(s);
+    for (const t of s.tokens) MEAN.set(t.id, m.get(gkey(t.glyph)) ?? null);
+  }
+}
+
+const meaningOf = (t) => MEAN.get(t.id) ?? null;
+const isLinkable = (t) => !PLACEHOLDERS.has((t.translit || "").trim());
+
+// The identity a link requires: transliteration + tags + meaning
+function keyOf(t) {
+  const m = meaningOf(t);
+  if (!isLinkable(t) || !m) return null;
+  return [t.translit.trim(), (t.tags || "").trim(), m.trim().replace(/\s+/g, " ")].join("\u0001");
 }
 
 /* ---------- change tracking ---------- */
@@ -72,7 +150,8 @@ function tokChanged(t) {
   if (!o) return true;
   return (
     ["glyph", "translit", "vocal", "tags"].some((k) => (o[k] || "") !== (t[k] || "")) ||
-    (o.extra || []).join("|") !== (t.extra || []).join("|")
+    (o.extra || []).join("|") !== (t.extra || []).join("|") ||
+    (o.lemma || null) !== (t.lemma || null)
   );
 }
 
@@ -91,18 +170,272 @@ function computeChanges() {
       if (tokChanged(t)) n++;
     }
   }
-  for (const id of origTok.keys()) if (!seen.has(id)) n++; // deleted forms
+  for (const id of origTok.keys()) if (!seen.has(id)) n++;
   return n;
 }
 
-function labelOf(s) {
-  return s.variant > 1 ? `${s.label} (${s.variant})` : s.label;
+/* ---------- link groups ---------- */
+
+function newLemmaId() {
+  let max = 0;
+  const consider = (id) => {
+    const m = /^L(\d+)$/.exec(id || "");
+    if (m) max = Math.max(max, +m[1]);
+  };
+  for (const t of origTok.values()) consider(t.lemma);
+  for (const t of allTokens()) consider(t.lemma);
+  return "L" + (max + 1);
 }
 
-function sectionStats(s) {
-  const total = s.tokens.length;
-  const done = s.tokens.filter((t) => t.vocal && t.vocal.trim()).length;
-  return { total, done };
+// Recompute every link group from the three values. A group keeps its id when
+// most of its members already had that id; the ids never collide.
+function reconcile() {
+  const byKey = new Map();
+  const order = new Map();
+  for (const t of allTokens()) {
+    const k = keyOf(t);
+    if (!k) {
+      t.lemma = null;
+      continue;
+    }
+    if (!byKey.has(k)) {
+      byKey.set(k, []);
+      order.set(k, order.size);
+    }
+    byKey.get(k).push(t);
+  }
+
+  const pairs = [];
+  for (const [k, mem] of byKey) {
+    const cnt = new Map();
+    for (const t of mem) if (t.lemma) cnt.set(t.lemma, (cnt.get(t.lemma) || 0) + 1);
+    for (const [L, c] of cnt) pairs.push({ c, k, L, o: order.get(k) });
+  }
+  pairs.sort((a, b) => b.c - a.c || a.o - b.o);
+
+  const keyLemma = new Map(), claimed = new Set();
+  for (const p of pairs) {
+    if (keyLemma.has(p.k) || claimed.has(p.L)) continue;
+    keyLemma.set(p.k, p.L);
+    claimed.add(p.L);
+  }
+  for (const [k, mem] of byKey) {
+    const L = keyLemma.get(k) || newLemmaId();
+    for (const t of mem) t.lemma = L;
+  }
+}
+
+function buildLemmaIndex() {
+  lemmaIndex.clear();
+  for (const t of allTokens())
+    if (t.lemma) {
+      if (!lemmaIndex.has(t.lemma)) lemmaIndex.set(t.lemma, []);
+      lemmaIndex.get(t.lemma).push(t);
+    }
+}
+
+// the other forms in the same link group, as a comparable list of ids
+function mates(t) {
+  if (!t.lemma) return [];
+  return allTokens().filter((x) => x.lemma === t.lemma && x !== t).map((x) => x.id).sort();
+}
+
+function groupConflict(members) {
+  return new Set(members.map((m) => (m.vocal || "").trim()).filter(Boolean)).size > 1;
+}
+
+// Write a field on a token and update its input on screen (no propagation)
+function setField(t, key, v) {
+  t[key] = v;
+  const e = tokIndex.get(t.id);
+  if (e) {
+    const inp = e.card.querySelector("." + FIELD_CLASS[key]);
+    if (inp && inp.value !== v) inp.value = v;
+  }
+}
+
+// Transliteration and vocalization of a linked form apply to its whole group
+function propagate(t, key, v) {
+  if (!t.lemma) return;
+  for (const m of lemmaIndex.get(t.lemma) || []) if (m !== t) setField(m, key, v);
+}
+
+const UNLINK_MSG = "This form no longer matches its link group (transliteration, tags or meaning differ), so it has left the group.";
+
+// Tell the user when an edit made a form join or leave a group
+function reportMembership(t, before) {
+  const after = mates(t);
+  if (before.join() === after.join()) return;
+  if (after.length) toast(`Linked with ${after.length} other form${after.length === 1 ? "" : "s"}: same transliteration, tags and meaning.`);
+  else if (before.length) toast(UNLINK_MSG);
+}
+
+function applyAll(lid, key, v) {
+  if (LOCKED) return;
+  for (const m of lemmaIndex.get(lid) || []) setField(m, key, v);
+  refresh();
+  if ($("dlg").open) renderGroup(lid);
+}
+
+function updateFooter(e) {
+  const t = e.tok;
+  e.card.classList.toggle("linked", !!t.lemma);
+  e.foot.replaceChildren();
+  if (!keyOf(t)) {
+    e.foot.append(el("span", { class: "lk-none", title: "No transliteration or vocabulary entry, so it cannot be linked" }, "no link"));
+    return;
+  }
+  const lid = t.lemma;
+  const mem = lemmaIndex.get(lid) || [];
+  if (mem.length < 2) {
+    e.foot.append(el("span", { class: "lk-none", title: "No other form has the same transliteration, tags and meaning yet" }, "alone"));
+    return;
+  }
+  const conflict = groupConflict(mem);
+  e.foot.append(
+    el(
+      "button",
+      {
+        class: "lk-badge" + (conflict ? " warn" : ""),
+        title: conflict
+          ? "Linked forms have different vocalizations: click to choose one"
+          : "Linked forms: click to see them together",
+        onclick: () => renderGroup(lid, true),
+      },
+      `⇄ ${mem.length}` + (conflict ? " ⚠" : "")
+    )
+  );
+}
+
+/* ---------- group dialog ---------- */
+
+function dialog(title, nodes) {
+  const d = $("dlg");
+  $("dlg-body").replaceChildren(
+    el("h2", {}, title),
+    ...nodes,
+    el("div", { class: "dlg-foot" }, el("button", { onclick: () => d.close() }, "Close"))
+  );
+  if (!d.open) d.showModal();
+}
+
+function renderGroup(lid, open = false) {
+  const mem = lemmaIndex.get(lid) || [];
+  if (!mem.length) {
+    $("dlg").close();
+    return;
+  }
+  const head = mem[0];
+  const counts = new Map();
+  for (const m of mem) {
+    const v = (m.vocal || "").trim();
+    if (v) counts.set(v, (counts.get(v) || 0) + 1);
+  }
+  const variants = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+  const intro = el(
+    "p",
+    {},
+    `${mem.length} attestation${mem.length === 1 ? "" : "s"} of ${head.translit} (${head.tags || "—"}) meaning “${meaningOf(head)}”. ` +
+      (LOCKED ? "" : "Transliteration and vocalization changed on any of them apply to all.")
+  );
+  const conflictNote =
+    variants.length > 1
+      ? el("p", { class: "warn-text" }, "⚠ These forms have different vocalizations." + (LOCKED ? "" : " Choose one to apply to all, or edit each one."))
+      : null;
+  const variantChips = variants.length
+    ? el(
+        "div",
+        { class: "chips" },
+        variants.map(([v, n]) =>
+          el(
+            "button",
+            { class: "chip", title: LOCKED ? v : "Apply to all", onclick: LOCKED ? null : () => applyAll(lid, "vocal", v) },
+            v,
+            el("b", {}, String(n))
+          )
+        )
+      )
+    : null;
+
+  const applyRow = LOCKED
+    ? null
+    : (() => {
+        const allInput = el("input", { placeholder: "vocalization for all", "aria-label": "Vocalization for all linked forms" });
+        const applyBtn = el("button", { onclick: () => allInput.value.trim() && applyAll(lid, "vocal", allInput.value.trim()) }, "Apply to all");
+        return el("div", { class: "apply-row" }, allInput, applyBtn);
+      })();
+
+  const rows = mem.map((m) => {
+    const sec = tokIndex.get(m.id)?.sec;
+    const vin = ro(el("input", { value: m.vocal || "", placeholder: "(no vocalization)", "aria-label": "Vocalization of this form" }));
+    vin.addEventListener("change", () => applyAll(lid, "vocal", vin.value.trim()));
+    const jump = el(
+      "button",
+      {
+        class: "lk-badge",
+        title: "Show this sentence",
+        onclick: () => {
+          $("dlg").close();
+          if (sec) jumpTo(sec.id);
+        },
+      },
+      sec ? labelOf(sec) : "?"
+    );
+    return el("div", { class: "gl-row" }, jump, el("span", { class: "gl-g" }, m.glyph), el("span", { class: "gl-t" }, m.translit), vin);
+  });
+
+  if (open || $("dlg").open)
+    dialog(`${head.translit} · ${head.tags || ""}`, [
+      intro,
+      conflictNote,
+      variantChips,
+      applyRow,
+      el("h4", {}, "Attestations"),
+      el("div", { class: "dlg-scroll" }, rows),
+    ]);
+}
+
+/* ---------- meaning window ---------- */
+
+function openPop(t, anchor, s) {
+  const pop = $("pop");
+  const m = meaningOf(t);
+  const n = mates(t).length;
+  const linkText = !keyOf(t)
+    ? "Cannot be linked: no transliteration or vocabulary entry."
+    : n
+      ? `Linked with ${n} other form${n === 1 ? "" : "s"} (same transliteration, tags and meaning).`
+      : "Alone: no other form has the same transliteration, tags and meaning.";
+
+  const actions = [];
+  if (s) actions.push(el("button", { onclick: () => { closePop(); jumpTo(s.id); } }, "Show in text"));
+  if (n) actions.push(el("button", { onclick: () => { closePop(); renderGroup(t.lemma, true); } }, "Linked forms"));
+
+  pop.replaceChildren(
+    el(
+      "div",
+      { class: "pop-head" },
+      el("span", { class: "pop-g" }, t.glyph || "∅"),
+      el("div", {}, el("div", { class: "pop-tr" }, t.translit || "—"), el("div", { class: "pop-vo" }, t.vocal || "(not vocalized)"))
+    ),
+    el("div", { class: "pop-meaning" }, m || "No vocabulary entry for this form in its sentence."),
+    el("div", { class: "pop-tags" }, t.tags || "—"),
+    el("div", { class: "pop-link" }, linkText),
+    el("div", { class: "pop-actions" }, actions)
+  );
+  pop.hidden = false;
+  const r = anchor.getBoundingClientRect();
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let top = r.bottom + 6;
+  if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 6);
+  const left = Math.max(8, Math.min(r.left, innerWidth - w - 8));
+  pop.style.top = top + "px";
+  pop.style.left = left + "px";
+}
+
+function closePop() {
+  $("pop").hidden = true;
 }
 
 /* ---------- rendering the text ---------- */
@@ -121,17 +454,21 @@ function renderSection(s) {
   const node = el("section", { class: "sent", id: "sec-" + s.id });
   const badge = el("span", { class: "badge" });
 
-  const glyph = el("input", {
-    class: "glyph-line",
-    value: s.glyphs,
-    "aria-label": `Hieroglyphs of ${labelOf(s)}`,
-  });
+  const glyph = ro(el("input", { class: "glyph-line", value: s.glyphs, "aria-label": `Hieroglyphs of ${labelOf(s)}` }));
   glyph.addEventListener("input", (e) => {
     s.glyphs = e.target.value;
     refresh();
   });
 
-  node.append(el("header", { class: "sent-head" }, el("span", { class: "lbl", title: s.variant > 1 ? "Repeated sentence number: alternative version" : "" }, labelOf(s)), glyph, badge));
+  node.append(
+    el(
+      "header",
+      { class: "sent-head" },
+      el("span", { class: "lbl", title: s.variant > 1 ? "Repeated sentence number: alternative version" : "" }, labelOf(s)),
+      glyph,
+      badge
+    )
+  );
 
   const tokWrap = el("div", { class: "tokens" });
   for (const t of s.tokens) tokWrap.append(renderToken(s, t));
@@ -143,7 +480,7 @@ function renderSection(s) {
       {
         class: "add",
         onclick: () => {
-          s.tokens.push({ id: nextTokId(s), glyph: "", translit: "", vocal: "", tags: "", extra: [] });
+          s.tokens.push({ id: nextTokId(s), glyph: "", translit: "", vocal: "", tags: "", extra: [], lemma: null });
           rerenderSection(s);
           refresh();
         },
@@ -193,10 +530,24 @@ function renderToken(s, t) {
   );
 
   const field = (cls, key, ph) => {
-    const i = el("input", { class: cls, placeholder: ph, value: t[key] ?? "", "aria-label": ph });
+    const i = ro(el("input", { class: cls, placeholder: ph, value: t[key] ?? "", "aria-label": ph }));
     i.addEventListener("input", (e) => {
-      t[key] = e.target.value;
+      const v = e.target.value;
+      const before = mates(t);
+      if (key === "tags") {
+        t.tags = v;
+      } else if (key === "glyph") {
+        t.glyph = v;
+        buildMeanings();
+      } else if (key === "translit") {
+        propagate(t, "translit", v);
+        t.translit = v;
+      } else {
+        propagate(t, "vocal", v);
+        t.vocal = v;
+      }
       refresh();
+      reportMembership(t, before);
     });
     return i;
   };
@@ -204,32 +555,40 @@ function renderToken(s, t) {
   const tg = field("f-tg", "tags", "tags");
   tg.setAttribute("list", "tag-list");
 
-  const ex = el("input", {
-    class: "f-ex",
-    placeholder: "note line",
-    value: (t.extra || []).join(" | "),
-    "aria-label": "Extra line under this form (separate with |)",
-  });
+  const gl = el("button", { class: "gl", "data-pop": "", onclick: (e) => openPop(t, e.currentTarget, s) });
+
+  const ex = ro(
+    el("input", {
+      class: "f-ex",
+      placeholder: "note line",
+      value: (t.extra || []).join(" | "),
+      "aria-label": "Extra line under this form (separate with |)",
+    })
+  );
   ex.addEventListener("input", (e) => {
     t.extra = e.target.value.split("|").map((x) => x.trim()).filter(Boolean);
     refresh();
   });
 
-  card.append(del, field("f-g", "glyph", "hieroglyphs"), field("f-tr", "translit", "transliteration"), field("f-vo", "vocal", "vocalization"), tg, ex);
-  tokIndex.set(t.id, { tok: t, sec: s, card });
+  const foot = el("div", { class: "lk" });
+  card.append(del, field("f-g", "glyph", "hieroglyphs"), field("f-tr", "translit", "transliteration"), field("f-vo", "vocal", "vocalization"), gl, tg, ex, foot);
+  tokIndex.set(t.id, { tok: t, sec: s, card, foot, gl });
   return card;
 }
 
 function renderPara(s, p) {
   const label = { translation: "Translation", vocabulary: "Vocabulary", note: "Note" }[p.kind] || "Other";
-  const ta = el("textarea", {
-    rows: Math.min(8, Math.ceil((p.text || "").length / 110) + 1),
-    "aria-label": `${label} for ${labelOf(s)}`,
-  });
+  const ta = ro(el("textarea", { rows: Math.min(8, Math.ceil((p.text || "").length / 110) + 1), "aria-label": `${label} for ${labelOf(s)}` }));
   ta.value = p.text || "";
   ta.addEventListener("input", (e) => {
     p.text = e.target.value;
+    // a changed vocabulary line can change meanings, so the links of this sentence are recomputed
+    const before = new Map(s.tokens.map((t) => [t.id, mates(t).join()]));
+    buildMeanings();
+    reconcile();
     refresh();
+    const changed = s.tokens.filter((t) => mates(t).join() !== before.get(t.id)).length;
+    if (changed) toast(`${changed} form${changed === 1 ? "" : "s"} in this sentence changed link group, because the meaning changed.`);
   });
   return el("label", { class: "para " + p.kind }, el("span", { class: "pk" }, label), ta);
 }
@@ -243,7 +602,7 @@ function nextTokId(s) {
       if (!isNaN(n)) max = Math.max(max, n);
     }
   };
-  for (const id of origTok.keys()) consider(id); // never reuse a deleted id
+  for (const id of origTok.keys()) consider(id);
   for (const t of s.tokens) consider(t.id);
   return pre + (max + 1);
 }
@@ -259,7 +618,17 @@ function rerenderSection(s) {
 /* ---------- refresh after any edit ---------- */
 
 function refresh() {
-  for (const e of tokIndex.values()) e.card.classList.toggle("changed", tokChanged(e.tok));
+  buildMeanings();
+  reconcile();
+  buildLemmaIndex();
+  for (const e of tokIndex.values()) {
+    e.card.classList.toggle("changed", tokChanged(e.tok));
+    updateFooter(e);
+    const m = meaningOf(e.tok);
+    e.gl.textContent = m || "no vocabulary entry";
+    e.gl.title = m ? "Meaning: " + m : "No vocabulary entry for this form in its sentence";
+    e.gl.classList.toggle("none", !m);
+  }
   for (const s of DATA.sections) {
     const ui = secUI.get(s.id);
     if (!ui) continue;
@@ -293,15 +662,16 @@ function updateProgress() {
   $("progress-bar").style.width = pct + "%";
 
   const changes = computeChanges();
-  $("changes").textContent = changes ? `${changes} change${changes === 1 ? "" : "s"} since the published file` : "no changes";
+  $("changes").textContent = LOCKED ? "" : changes ? `${changes} change${changes === 1 ? "" : "s"} since the published file` : "no changes";
   const status = $("status");
-  status.hidden = changes === 0;
+  status.hidden = LOCKED || changes === 0;
   status.textContent =
     `You have ${changes} unexported change${changes === 1 ? "" : "s"}. They are kept only in this browser ` +
     `until you click Export JSON and commit the downloaded file to data/shipwrecked.json in your repository.`;
 }
 
 function queueSave() {
+  if (LOCKED) return;
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     try {
@@ -334,6 +704,7 @@ function tokenMatches(t, raw, mode) {
         hasText(t.translit, ql, qn) ||
         hasText(t.vocal, ql, qn) ||
         hasText(t.tags, ql, qn) ||
+        hasText(meaningOf(t), ql, qn) ||
         (t.extra || []).some((x) => hasText(x, ql, qn))
       );
   }
@@ -384,7 +755,6 @@ function runSearch() {
   if (inc && textHitCount) summary += ` · ${textHitCount} in translations & notes`;
   sumEl.textContent = summary;
 
-  // group the occurrences by form (or by tag combination in tag mode)
   if (occ.length) {
     const groups = new Map();
     for (const t of occ) {
@@ -393,28 +763,23 @@ function runSearch() {
       g.count++;
       groups.set(key, g);
     }
-    const sorted = [...groups.entries()].sort((a, b) => b[1].count - a[1].count);
-    for (const [key, g] of sorted) {
-      const btn = el(
-        "button",
-        {
-          class: "chip",
-          title: `${g.sample.vocal || ""} ${g.sample.tags || ""}`.trim(),
-          onclick: () => {
-            if (mode === "tag") {
-              $("mode").value = "tag";
+    for (const [key, g] of [...groups.entries()].sort((a, b) => b[1].count - a[1].count)) {
+      formsEl.append(
+        el(
+          "button",
+          {
+            class: "chip",
+            title: `${g.sample.vocal || ""} ${g.sample.tags || ""}`.trim(),
+            onclick: () => {
+              $("mode").value = mode === "tag" ? "tag" : "translit";
               $("q").value = key;
-            } else {
-              $("mode").value = "translit";
-              $("q").value = key;
-            }
-            runSearch();
+              runSearch();
+            },
           },
-        },
-        key,
-        el("b", {}, String(g.count))
+          key,
+          el("b", {}, String(g.count))
+        )
       );
-      formsEl.append(btn);
     }
   }
 
@@ -425,7 +790,7 @@ function runSearch() {
       s.tokens.map((t) =>
         el(
           "span",
-          { class: "hs-tok" + (matched.has(t.id) ? " on" : "") },
+          { class: "hs-tok" + (matched.has(t.id) ? " on" : ""), "data-pop": "", title: meaningOf(t) || "", onclick: (e) => openPop(t, e.currentTarget, s) },
           t.translit || "—",
           t.vocal ? el("small", { class: "vo" }, t.vocal) : null,
           t.tags ? el("small", {}, t.tags) : null
@@ -433,39 +798,36 @@ function runSearch() {
       )
     );
     const translation = s.paragraphs.find((p) => p.kind === "translation");
-    const block = el(
-      "div",
-      { class: "hs" },
+    sentEl.append(
       el(
-        "button",
-        { class: "hs-head", onclick: () => jumpTo(s.id) },
-        el("span", { class: "lbl" }, labelOf(s)),
-        el("span", { class: "hs-glyph" }, s.glyphs)
-      ),
-      line,
-      translation ? el("div", { class: "hs-tr" }, translation.text) : null,
-      textHits.map((p) => el("div", { class: "hs-tr" }, el("em", {}, p.kind + ": "), p.text))
+        "div",
+        { class: "hs" },
+        el(
+          "button",
+          { class: "hs-head", onclick: () => jumpTo(s.id) },
+          el("span", { class: "lbl" }, labelOf(s)),
+          el("span", { class: "hs-glyph" }, s.glyphs)
+        ),
+        line,
+        translation ? el("div", { class: "hs-tr" }, translation.text) : null,
+        textHits.map((p) => el("div", { class: "hs-tr" }, el("em", {}, p.kind + ": "), p.text))
+      )
     );
-    sentEl.append(block);
   }
 }
 
 function updateTagChips() {
   const counts = new Map();
   const full = new Set();
-  for (const s of DATA.sections)
-    for (const t of s.tokens) {
-      if (t.tags) full.add(t.tags);
-      for (const a of atoms(t.tags)) counts.set(a, (counts.get(a) || 0) + 1);
-    }
+  for (const t of allTokens()) {
+    if (t.tags) full.add(t.tags);
+    for (const a of atoms(t.tags)) counts.set(a, (counts.get(a) || 0) + 1);
+  }
+  $("tag-list").replaceChildren(...[...full].sort().map((v) => el("option", { value: v })));
 
-  const dl = $("tag-list");
-  dl.replaceChildren(...[...full].sort().map((v) => el("option", { value: v })));
-
-  const box = $("tag-chips");
   const mode = $("mode").value;
   const q = $("q").value.trim().toUpperCase();
-  box.replaceChildren(
+  $("tag-chips").replaceChildren(
     ...[...counts.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([tag, n]) =>
@@ -509,9 +871,10 @@ function populateJump() {
   });
 }
 
-/* ---------- export / import / reset ---------- */
+/* ---------- export / import / reset (editable mode only) ---------- */
 
 function exportJSON() {
+  if (LOCKED) return;
   DATA.meta = DATA.meta || {};
   DATA.meta.last_edited = new Date().toISOString();
   const blob = new Blob([JSON.stringify(DATA, null, 1)], { type: "application/json" });
@@ -525,6 +888,7 @@ function exportJSON() {
 }
 
 function importJSON(e) {
+  if (LOCKED) return;
   const file = e.target.files[0];
   e.target.value = "";
   if (!file) return;
@@ -545,6 +909,7 @@ function importJSON(e) {
 }
 
 function resetAll() {
+  if (LOCKED) return;
   if (!confirm("Discard all edits in this browser and go back to the published file?")) return;
   DATA = clone(ORIG);
   try { localStorage.removeItem(LS_KEY); } catch (e) {}
@@ -554,23 +919,40 @@ function resetAll() {
 
 /* ---------- start ---------- */
 
+async function loadConfig() {
+  try {
+    const r = await fetch("config.json", { cache: "no-cache" });
+    if (!r.ok) return "editable";
+    const c = await r.json();
+    return c.mode === "locked" ? "locked" : "editable";
+  } catch (e) {
+    return "editable";
+  }
+}
+
 async function init() {
+  LOCKED = (await loadConfig()) === "locked";
+  document.body.classList.toggle("locked", LOCKED);
+  $("mode-note").textContent = LOCKED ? "· read-only" : "";
+
   const res = await fetch("data/shipwrecked.json", { cache: "no-cache" });
   if (!res.ok) throw new Error("HTTP " + res.status);
   ORIG = await res.json();
   buildOrigIndex();
 
   let restored = false;
-  try {
-    const saved = localStorage.getItem(LS_KEY);
-    if (saved) {
-      const d = JSON.parse(saved);
-      if (Array.isArray(d.sections)) {
-        DATA = d;
-        restored = true;
+  if (!LOCKED) {
+    try {
+      const saved = localStorage.getItem(LS_KEY);
+      if (saved) {
+        const d = JSON.parse(saved);
+        if (Array.isArray(d.sections)) {
+          DATA = d;
+          restored = true;
+        }
       }
-    }
-  } catch (e) {}
+    } catch (e) {}
+  }
   if (!DATA) DATA = clone(ORIG);
 
   $("q").addEventListener("input", queueSearch);
@@ -580,6 +962,17 @@ async function init() {
   $("btn-export").addEventListener("click", exportJSON);
   $("file-import").addEventListener("change", importJSON);
   $("btn-reset").addEventListener("click", resetAll);
+  $("dlg").addEventListener("click", (e) => {
+    if (e.target === $("dlg")) $("dlg").close();
+  });
+
+  document.addEventListener("mousedown", (e) => {
+    if (!$("pop").hidden && !$("pop").contains(e.target) && !e.target.closest("[data-pop]")) closePop();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePop();
+  });
+  window.addEventListener("scroll", closePop, { passive: true });
 
   populateJump();
   renderMain();

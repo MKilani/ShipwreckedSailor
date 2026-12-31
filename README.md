@@ -8,8 +8,10 @@ your vocalized analysis of the Shipwrecked Sailor. It runs on GitHub Pages.
 | File | Purpose |
 | --- | --- |
 | `index.html`, `style.css`, `app.js` | The website |
+| `config.json` | Chooses **editable** (default) or **locked** (read-only, no export/import) |
 | `data/shipwrecked.json` | **The text and all your analysis.** This is the file you edit and commit. |
 | `tools/docx_to_json.py` | Converts a Word file into `data/shipwrecked.json` (only needed to rebuild from Word) |
+| `tools/vocab.py`, `tools/link_lemmas.py` | Match each form to its vocabulary entry and create the lemma links (see below) |
 
 ## Publish on GitHub Pages
 
@@ -29,6 +31,18 @@ your vocalized analysis of the Shipwrecked Sailor. It runs on GitHub Pages.
   count. Click one to see only that form.
 - **Grammatical tags**: the chips list every tag with its frequency; click one to
   see all forms carrying it (e.g. `PASS`, `M.SG`, `PRON-SFX`).
+- **Meaning window**: click the gloss line under a form (or a form in the search
+  results) to see its full meaning, tags, vocalization and link status.
+- **Linked forms**: forms with the same transliteration, the same grammatical tags
+  and the same meaning (from the vocabulary line of their sentence) form one link group.
+  The `⇄ n` button opens the group. The groups are recomputed after every edit:
+  - Changing the transliteration or vocalization of one linked form changes all of them.
+  - Changing the grammatical tags, the hieroglyphs, or the meaning of a form (including
+    editing the vocabulary line) can take it out of its group.
+  - A form that comes to match another group joins it automatically. Two unlinked forms
+    that match each other form a new group.
+  - Joining never overwrites a vocalization. If the vocalizations differ, the group is
+    marked ⚠ and "Apply to all" in the group window lets you choose one.
 - **Editing**: every field is editable: hieroglyphs, transliteration, vocalization,
   tags, the extra note line under a form, the hieroglyph line of a sentence,
   translations, vocabulary and notes. Add or delete forms and notes with the
@@ -36,6 +50,19 @@ your vocalized analysis of the Shipwrecked Sailor. It runs on GitHub Pages.
 - **Show** (above the text): filter to sentences that still need vocalization.
 - Your edits are saved automatically in the browser you are using. A yellow banner
   reminds you that they are not yet in the repository.
+
+## Editable or locked (config.json)
+
+`config.json` holds one setting:
+
+    { "mode": "editable" }
+
+- `"editable"` (default): full editing, Export JSON and Import JSON, and Discard edits.
+- `"locked"`: a static, read-only view. No editing, no adding or deleting, and no
+  export, import or discard buttons. Search, the meaning window and the link groups
+  still work. Commit the file with `"locked"` to publish a read-only version.
+
+Any other value is treated as `"editable"`. If the file is missing, the site is editable.
 
 ## Saving your work back to GitHub
 
@@ -73,7 +100,9 @@ will not load the data; a small local server is needed.)
   - `id`, `label` (e.g. `§16`), `variant` (1 unless the document repeats the same
     sentence number, in which case later copies are 2, 3, …)
   - `glyphs`: the hieroglyphs of the sentence heading
-  - `tokens`: the forms, in order, each with `glyph`, `translit`, `vocal`, `tags`, `extra`
+  - `tokens`: the forms, in order, each with `glyph`, `translit`, `vocal`, `tags`, `extra`,
+    and `lemma` (the link id shared by linked forms, or `null`)
+  - the meaning of a form is not stored: it is read from the sentence's vocabulary line
   - `paragraphs`: translation (`⇒`), vocabulary and notes, in order
 
 Tags are kept as written (e.g. `NOUN:M.SG`, `VERB:ANT.PASS+NOUN:F.SG`). The search
@@ -82,5 +111,8 @@ splits them into parts, so `M`, `SG` or `PASS` each find the forms they belong t
 ## Rebuilding from the Word file
 
     python3 tools/docx_to_json.py Shipwrecked_edited_vocalized_2_0.docx data/shipwrecked.json
+    python3 tools/link_lemmas.py data/shipwrecked.json data/shipwrecked.json link_report.txt
 
 This overwrites `data/shipwrecked.json`, so commit or export your current version first.
+`link_report.txt` lists the groups with conflicting vocalizations, the forms still pending
+a vocalization of their group, and the forms without a vocabulary entry.

@@ -1,0 +1,4 @@
+{
+  "mode": "editable",
+  "_help": "\"editable\": full editing, export and import (default). \"locked\": read-only static view with no editing, export or import. Any other value is treated as \"editable\"."
+}

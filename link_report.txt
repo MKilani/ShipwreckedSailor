@@ -1,0 +1,676 @@
+PENDING  §83       ḏd  VERB  (to say, to tell, to speak)  group reads ḏád£axxx
+PENDING  §111      ḏd  VERB  (to say, to tell, to speak)  group reads ḏád£axxx
+PENDING  §158      ḏd  VERB  (to say, to tell, to speak)  group reads ḏád£axxx
+PENDING  §167      ḏd  VERB  (to say, to tell, to speak)  group reads ḏád£axxx
+PENDING  §183      ḏd  VERB  (to say, to tell, to speak)  group reads ḏád£axxx
+PENDING  §111      ~jn  ~CNSV  (~jn of narrative sḏm~jn=f)  group reads xxxʔáɛn
+PENDING  §177      šmsw  NOUN:M.SG  (follower)  group reads xxxšaɛm:á:saɛw
+PENDING  §188      jqr  ADJ:M.SG  (excellent)  group reads xxxjáqar
+CONFLICT jb  NOUN:M.SG  (heart)  variants: jb, jv́bbv, jv́bbv(ỷ), ʔíb(b)
+    §1-2      𓄣𓏤           ʔíb(b)
+    §16       𓄣𓏤           jv́bbv(ỷ)
+    §20       𓄣𓏤           jv́bbv
+    §29-30    𓄣𓏤           jb
+    §42       𓄣𓏤           (empty)
+    §96-97    𓄣𓏤           (empty)
+    §99-100   𓄣𓏤           (empty)
+    §132      𓄣𓏤           (empty)
+    §149      𓄣𓏤           (empty)
+CONFLICT =k  PRON-SFX:2SG.M  (you (suffix))  variants: =aɛk, =k, =vk
+    §1-2      𓎡            =aɛk
+    §13-14    𓎡            =k
+    §14       𓎡            =k
+    §15       𓎡            =k
+    §16       𓎡            =k
+    §16       𓎡            =k
+    §16       𓎡            =k
+    §16-17    𓎡            =vk
+    §20       𓎡            =k
+    §20       𓎡            =k
+    §20-21    𓎡            =k
+    §21-23    𓎡            =k
+    §70-71    𓎡            (empty)
+    §72       𓎡            (empty)
+    §72       𓎡            (empty)
+    §73-74    𓎡            (empty)
+    §75       𓎡            (empty)
+    §108      𓎡            (empty)
+    §112      𓎡            (empty)
+    §113      𓎡            (empty)
+    §113-114  𓎡            (empty)
+    §118-119  𓎡            (empty)
+    §121      𓎡            (empty)
+    §122      𓎡            (empty)
+    §123      𓎡            (empty)
+    §123      𓎡            (empty)
+    §125      𓎡            (empty)
+    §128-129  𓎡            (empty)
+    §132      𓎡            (empty)
+    §132      𓎡            (empty)
+    §133      𓎡            (empty)
+    §133      𓎡            (empty)
+    §133      𓎡            (empty)
+    §133-134  𓎡            (empty)
+    §133-134  𓎡            (empty)
+    §134      𓎡            (empty)
+    §134      𓎡            (empty)
+    §135      𓎡            (empty)
+    §135-136  𓎡            (empty)
+    §135-136  𓎡            (empty)
+    §136      𓎡            (empty)
+    §138      𓎡            (empty)
+    §139      𓎡            (empty)
+    §139-140  𓎡            (empty)
+    §140-142  𓎡            (empty)
+    §142-143  𓎡            (empty)
+    §143-144  𓎡            (empty)
+    §144-145  𓎡            (empty)
+    §145-146  𓎡            (empty)
+    §146-147  𓎡            (empty)
+    §150      𓎡            (empty)
+    §152      𓎡            (empty)
+    §153      𓎡            (empty)
+    §153-154  𓎡            (empty)
+    §158      𓎡            (empty)
+    §158-159  𓎡            (empty)
+    §158-159  𓎡            (empty)
+    §159      𓎡            (empty)
+    §159-160  𓎡            (empty)
+    §168      𓎡            (empty)
+    §168      𓎡            (empty)
+    §168      𓎡            (empty)
+    §168-169  𓎡            (empty)
+    §169      𓎡            (empty)
+CONFLICT ḥꜢ.ti-ꜥ  NOUN:M.SG  (prince)  variants: ḥáɛꜢ.ti-ꜥí, ḥv́Ꜣ.ti-ꜥv́
+    §1-2      𓄂𓂝𓀀          ḥáɛꜢ.ti-ꜥí
+    §12       𓄂𓂝𓀀          ḥv́Ꜣ.ti-ꜥv́
+PENDING  §108      mk  IN-PR:ATTN  (behold)  group reads máɛk
+PENDING  §113-114  mk  IN-PR:ATTN  (behold)  group reads máɛk
+PENDING  §117-118  mk  IN-PR:ATTN  (behold)  group reads máɛk
+PENDING  §159-160  mk  IN-PR:ATTN  (behold)  group reads máɛk
+PENDING  §167-168  mk  IN-PR:ATTN  (behold)  group reads máɛk
+PENDING  §182      mk  IN-PR:ATTN  (behold)  group reads máɛk
+CONFLICT pḥ  VERB  (to reach)  variants: péḥa, péḥa
+    §2-3      𓄖𓂻           péḥa
+    §8-9      𓄖𓂻           péḥa
+    §113      𓊪𓎛𓄖          (empty)
+CONFLICT ~n  ~PST  (~n of past sḏm~n=f)  variants: ~(v)ná, ~ná
+    §2-3      𓈖            ~(v)ná
+    §8-9      𓈖            ~ná
+    §9-10     𓈖            ~ná
+    §41       𓈖            (empty)
+    §44-45    𓈖            (empty)
+    §45-46    𓈖            (empty)
+    §47-48    𓈖            (empty)
+    §52-53    𓈖            (empty)
+    §53-54    𓈖            (empty)
+    §55       𓈖            (empty)
+    §55-56    𓈖            (empty)
+    §56-57    𓈖            (empty)
+    §60-61    𓈖            (empty)
+    §61       𓈖            (empty)
+    §67       𓈖            (empty)
+    §76       𓈖            (empty)
+    §81       𓈖            (empty)
+    §83       𓈖            (empty)
+    §86-87    𓈖            (empty)
+    §113      𓈖            (empty)
+    §113-114  𓈖            (empty)
+    §127-128  𓈖            (empty)
+    §130      𓈖            (empty)
+    §131-132  𓈖            (empty)
+    §132      𓈖            (empty)
+    §137-138  𓈖            (empty)
+    §149      𓈖            (empty)
+    §156      𓈖            (empty)
+    §156      𓈖            (empty)
+    §157      𓈖            (empty)
+    §158      𓈖            (empty)
+    §161-165  𓈖            (empty)
+    §162      𓈖            (empty)
+    §166      𓈖            (empty)
+    §167      𓈖            (empty)
+    §171      𓈖            (empty)
+    §172-173  𓈖            (empty)
+    §173-174  𓈖            (empty)
+    §175      𓈖            (empty)
+    §176      𓈖            (empty)
+    §183      𓈖            (empty)
+PENDING  §33-34    =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §33-34    =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §102      =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §103      =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §127-128  =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §172-173  =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §173-174  =n  PRON-SFX:1PL  (we (suffix))  group reads =n
+PENDING  §119-120  ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §122      ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §135      ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §167-168  ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §168-169  ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §172-173  ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §173-174  ẖnw  NOUN:M.SG  (residence)  group reads ẖaw:ánaw
+PENDING  §53-54    rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §113-114  rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §156      rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §161-165  rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §162      rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §166-167  rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §171      rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+PENDING  §177      rd  VERB  (to put, to give, to cause to, to make to, to let)  group reads réd£
+CONFLICT .t(j)  .STAT-3SG.F  (she/it (stative))  variants: .ta, .ta(j)
+    §4-5      𓏏            .ta
+    §7        𓏏            .ta(j)
+    §7        𓏏            .ta(j)
+    §106      𓏏            (empty)
+    §154-155  𓏏            (empty)
+CONFLICT ḥr  PREP  (1. on, over; 2. in front of; 3. within; 4. durative ḥr)  variants: ḥáɛr-, ḥvr, ḥv́r
+    §4-5      𓁷𓏤           ḥáɛr-
+    §6        𓁷𓏤           ḥvr
+    §13-14    𓁷𓏤           ḥv́r
+    §53-54    𓁷𓏤           (empty)
+    §59       𓁷𓏤           (empty)
+    §60       𓁷𓏤           (empty)
+    §67-68    𓁷𓏤           (empty)
+    §74-75    𓁷𓏤           (empty)
+    §81-82    𓁷𓏤           (empty)
+    §117-118  𓁷𓏤           (empty)
+    §137      𓁷𓏤           (empty)
+    §142-143  𓁷𓏤           (empty)
+    §156      𓁷𓏤           (empty)
+    §161-165  𓁷𓏤           (empty)
+    §166-167  𓁷𓏤           (empty)
+    §170-171  𓁷𓏤           (empty)
+    §171      𓁷𓏤           (empty)
+    §173-174  𓁷𓏤           (empty)
+    §174      𓁷𓏤           (empty)
+CONFLICT tꜢ  NOUN:M.SG  (1. land; 2. earth; 3. ground)  variants: táꜢꜢa(ỷ), taꜢ, tꜢ
+    §4-5      𓇾𓈇𓏤          taꜢ
+    §11       𓇾𓈇𓏤          táꜢꜢa(ỷ)
+    §29       𓇾𓈇𓏤          tꜢ
+    §33-34    𓇾𓈇𓏤          (empty)
+    §53-54    𓇾𓈇𓏤          (empty)
+    §95       𓇾𓈇𓏤          (empty)
+    §103      𓇾𓈇𓏤          (empty)
+    §146-147  𓇾𓈇𓏤          (empty)
+    §179-180  𓇾𓈇𓏤          (empty)
+PENDING  §171      ḥknw  NOUN:M.SG  (praise)  group reads ḥáɛknaɛw
+CONFLICT s  NOUN:M.SG  (man)  variants: si-, sv
+    §6        𓊃𓀀𓏤          si-
+    §17       𓊃𓀀𓏤          sv
+PENDING  §99-100   nb  ADJ:M.SG  (every, each, all)  group reads níb
+PENDING  §140-142  nb  ADJ:M.SG  (every, each, all)  group reads níb
+PENDING  §42       sn-nw  NOUN:M.SG  (companion)  group reads sán𝒳aɛ(ỷ)
+PENDING  §99-100   sn-nw  NOUN:M.SG  (companion)  group reads sán𝒳aɛ(ỷ)
+CONFLICT =f  PRON-SFX:3SG.M  (he/it (suffix))  variants: =f, =vf
+    §6        𓆑            =f
+    §17       𓆑            =vf
+    §18-19    𓆑            =f
+    §18-19    𓆑            =f
+    §18-19    𓆑            =f
+    §35-36    𓆑            (empty)
+    §35-36    𓆑            (empty)
+    §51-52    𓆑            (empty)
+    §63-64    𓆑            (empty)
+    §64-65    𓆑            (empty)
+    §67-68    𓆑            (empty)
+    §69       𓆑            (empty)
+    §73       𓆑            (empty)
+    §76       𓆑            (empty)
+    §76       𓆑            (empty)
+    §77-78    𓆑            (empty)
+    §77-78    𓆑            (empty)
+    §78-79    𓆑            (empty)
+    §81       𓆑            (empty)
+    §81-82    𓆑            (empty)
+    §83       𓆑            (empty)
+    §86-87    𓆑            (empty)
+    §87-88    𓆑            (empty)
+    §88       𓆑            (empty)
+    §104-105  𓆑            (empty)
+    §104-105  𓆑            (empty)
+    §111      𓆑            (empty)
+    §113-114  𓆑            (empty)
+    §114      𓆑            (empty)
+    §115      𓆑            (empty)
+    §116      𓆑            (empty)
+    §124      𓆑            (empty)
+    §126-127  𓆑            (empty)
+    §130      𓆑            (empty)
+    §135-136  𓆑            (empty)
+    §137-138  𓆑            (empty)
+    §139-140  𓆑            (empty)
+    §140-142  𓆑            (empty)
+    §143-144  𓆑            (empty)
+    §149      𓆑            (empty)
+    §149      𓆑            (empty)
+    §150      𓆑            (empty)
+    §152      𓆑            (empty)
+    §155      𓆑            (empty)
+    §158      𓆑            (empty)
+    §161      𓆑            (empty)
+    §162      𓆑            (empty)
+    §166-167  𓆑            (empty)
+    §167      𓆑            (empty)
+    §174      𓆑            (empty)
+    §175      𓆑            (empty)
+    §176      𓆑            (empty)
+    §176      𓆑            (empty)
+    §178-179  𓆑            (empty)
+    §183      𓆑            (empty)
+    §185-186  𓆑            (empty)
+    §186-187  𓆑            (empty)
+    §186-187  𓆑            (empty)
+    §188      𓆑            (empty)
+PENDING  §30-32    jj  VERB  (to come)  group reads jéj
+PENDING  §154-155  jj  VERB  (to come)  group reads jéj
+PENDING  §30-32    CLASS.  —  (—)  group reads CLASS.
+PENDING  §54-55    CLASS.  —  (—)  group reads CLASS.
+PENDING  §64-65    CLASS.  —  (—)  group reads CLASS.
+PENDING  §103-104  CLASS.  —  (—)  group reads CLASS.
+PENDING  §118-119  CLASS.  —  (—)  group reads CLASS.
+PENDING  §129-130  CLASS.  —  (—)  group reads CLASS.
+PENDING  §169      CLASS.  —  (—)  group reads CLASS.
+PENDING  §51-52    nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §51-52    nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §78-79    nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §79-80    nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §100-101  nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §115      nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §115      nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §130      nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+PENDING  §131      nn  NEG-EXST  (1. not, will not; 2. without; 3. there is not)  group reads nv́n
+CONFLICT n  PREP  (1. to, for; 2. because of; 3. within; 4. about)  variants: na, nv, nv́, vn
+    §7-8      𓈖            nv
+    §12       𓈖            na
+    §16       𓈖            vn
+    §18-19    𓈖            nv
+    §20-21    𓈖            nv́
+    §21-23    𓈖            nv
+    §36-37    𓈖            (empty)
+    §69       𓈖            (empty)
+    §70-71    𓈖            (empty)
+    §73-74    𓈖            (empty)
+    §88       𓈖            (empty)
+    §105-106  𓈖            (empty)
+    §111      𓈖            (empty)
+    §125      𓈖            (empty)
+    §128-129  𓈖            (empty)
+    §131      𓈖            (empty)
+    §138      𓈖            (empty)
+    §139      𓈖            (empty)
+    §140-142  𓈖            (empty)
+    §143-144  𓈖            (empty)
+    §144-145  𓈖            (empty)
+    §145-146  𓈖            (empty)
+    §146-147  𓈖            (empty)
+    §146-147  𓈖            (empty)
+    §150      𓈖            (empty)
+    §166-167  𓈖            (empty)
+    §167-168  𓈖            (empty)
+    §170-171  𓈖            (empty)
+    §181-182  𓈖            (empty)
+    §182      𓈖            (empty)
+    §184-185  𓈖            (empty)
+PENDING  §170-171  mšꜥ  NOUN:M.SG  (expedition)  group reads míšꜥi(ỷ)
+CONFLICT rf  PRTC  (now, indeed)  variants: rvf, rv́f
+    §10-11    𓂋𓆑           rvf
+    §21-23    𓂋𓆑           rv́f
+    §125      𓂋𓆑           (empty)
+    §136      𓂋𓆑           (empty)
+    §138      𓂋𓆑           (empty)
+    §142-143  𓂋𓆑           (empty)
+CONFLICT m  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  variants: m, vm, || vm
+    §10-11    𓅓            vm
+    §20       𓅓            vm
+    §24-27    𓅓            vm
+    §24-27    𓅓            m
+    §24-27    𓅓            vm
+    §27-28    𓅓            || vm
+    §33-34    𓅓            (empty)
+    §42       𓅓            (empty)
+    §46       𓅓            (empty)
+    §62       𓅓            (empty)
+    §64-65    𓅓            (empty)
+    §65-66    𓅓            (empty)
+    §70-71    𓅓            (empty)
+    §72       𓅓            (empty)
+    §73       𓅓            (empty)
+    §76       𓅓            (empty)
+    §85-86    𓅓            (empty)
+    §89-91    𓅓            (empty)
+    §89-91    𓅓            (empty)
+    §89-91    𓅓            (empty)
+    §89-91    𓅓            (empty)
+    §93-94    𓅓            (empty)
+    §100-101  𓅓            (empty)
+    §102      𓅓            (empty)
+    §119-120  𓅓            (empty)
+    §123      𓅓            (empty)
+    §125      𓅓            (empty)
+    §127-128  𓅓            (empty)
+    §128-129  𓅓            (empty)
+    §130      𓅓            (empty)
+    §131      𓅓            (empty)
+    §131-132  𓅓            (empty)
+    §133      𓅓            (empty)
+    §139-140  𓅓            (empty)
+    §142-143  𓅓            (empty)
+    §142-143  𓅓            (empty)
+    §143-144  𓅓            (empty)
+    §144-145  𓅓            (empty)
+    §146-147  𓅓            (empty)
+    §149      𓅓            (empty)
+    §149      𓅓            (empty)
+    §154      𓅓            (empty)
+    §159      𓅓            (empty)
+    §162      𓅓            (empty)
+    §168      𓅓            (empty)
+    §168-169  𓅓            (empty)
+    §170-171  𓅓            (empty)
+    §172-173  𓅓            (empty)
+    §178-179  𓅓            (empty)
+    §186-187  𓅓            (empty)
+    §188      𓅓            (empty)
+CONFLICT sw  PRON-DEP:3SG.M  (he/it (dependent))  variants: saw, sáw
+    §11       𓇓𓏲           saw
+    §17       𓇓𓏲           sáw
+    §66       𓇓𓅱           (empty)
+    §146-147  𓇓𓏲           (empty)
+    §151      𓇓𓏲           (empty)
+    §157      𓇓𓏲           (empty)
+PENDING  §181-182  sḏm  VERB:IMP  (to listen, to hear)  group reads sv́ḏvm
+PENDING  §181-182  rk  PRTC  (so)  group reads rák
+PENDING  §36-37    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §39-41    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §41       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §42       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §42       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §44-45    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §45-46    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §45-46    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §46       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §46       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §47-48    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §53-54    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §53-54    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §54-55    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §55       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §55-56    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §56-57    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §60-61    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §60-61    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §61       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §67       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §67-68    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §67-68    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §69       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §70-71    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §72       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §73-74    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §75       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §78-79    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §79-80    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §81       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §81-82    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §81-82    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §83       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §86-87    =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §88       =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §105-106  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §107-108  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §111      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §125      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §126-127  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §126-127  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §127-128  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §127-128  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §128-129  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §128-129  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §131      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §131-132  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §137      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §137-138  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §138      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §139      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §139-140  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §140-142  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §142-143  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §142-143  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §144-145  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §145-146  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §146-147  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §149      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §149      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §150      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §155      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §156      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §157      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §158      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §159      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §159-160  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §161-165  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §161      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §162      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §166      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §166-167  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §167      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §170-171  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §171      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §175      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §175      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §176      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §179-180  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §180-181  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §180-181  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §181-182  =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §183      =j  PRON-SFX:1SG  (I (suffix))  group reads =j
+PENDING  §89-91    jnk  PRON-INDEP:1SG  (I (independent))  group reads janák
+PENDING  §151      jnk  PRON-INDEP:1SG  (I (independent))  group reads janák
+PENDING  §69       tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §70       tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §70-71    tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §114      tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §117-118  tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §153      tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §167-168  tw  PRON-DEP:2SG.M  (you (dependent))  group reads tvw
+PENDING  §159      jm  VERB:IMP  (to put, to give, to cause to, to make to, to let (imperative))  group reads ma(ỷ)-
+má(ỷ)-
+PENDING  §184-185  mw  NOUN:M.SG  (water)  group reads máwwv(ỷ)
+maw
+PENDING  §50       =t(w)  PASS/IMPRS  (one/passive suffix)  group reads =tv
+PENDING  §140-142  =t(w)  PASS/IMPRS  (one/passive suffix)  group reads =tv
+PENDING  §146-147  =t(w)  PASS/IMPRS  (one/passive suffix)  group reads =tv
+PENDING  §152      =t(w)  PASS/IMPRS  (one/passive suffix)  group reads =tv
+PENDING  §169      =t(w)  PASS/IMPRS  (one/passive suffix)  group reads =tv
+CONFLICT m-ꜥ  PREP  (with)  variants: mv́-ꜥ, mv́-ꜥv
+    §16       𓅓𓂝           mv́-ꜥv
+    §21-23    𓅓𓂝           mv́-ꜥ
+    §130      𓅓𓂝           (empty)
+CONFLICT jw  IN-PR:JW  (jw-particle)  variants: jvw, jv́w
+    §17       𓇋𓅱           jv́w
+    §18-19    𓇋𓅱           jvw
+    §33-34    𓇋𓅱           (empty)
+    §62       𓇋𓅱           (empty)
+    §67       𓇋𓅱           (empty)
+    §67-68    𓇋𓏲           (empty)
+    §72       𓇋𓅱           (empty)
+    §73-74    𓇋𓏲           (empty)
+    §75       𓇋𓅱           (empty)
+    §81       𓇋𓅱           (empty)
+    §81-82    𓇋𓅱           (empty)
+    §102      𓇋𓅱           (empty)
+    §116      𓇋𓅱           (empty)
+    §119-120  𓇋𓅱           (empty)
+PENDING  §46       rꜢ  NOUN:M.SG  (1. mouth; 1. speech)  group reads raꜢ
+PENDING  §67       rꜢ  NOUN:M.SG  (1. mouth; 1. speech)  group reads raꜢ
+PENDING  §76       rꜢ  NOUN:M.SG  (1. mouth; 1. speech)  group reads raꜢ
+PENDING  §81       rꜢ  NOUN:M.SG  (1. mouth; 1. speech)  group reads raꜢ
+PENDING  §181-182  rꜢ  NOUN:M.SG  (1. mouth; 1. speech)  group reads raꜢ
+CONFLICT n  PGEN  (of)  variants: n, ní, vn
+    §17       𓈖            ní
+    §23-24    𓈖            n
+    §27-28    𓈖            vn
+    §39-41    𓈖            (empty)
+    §42-44    𓈖            (empty)
+    §42-44    𓈖            (empty)
+    §58-59    𓈖            (empty)
+    §84-85    𓈖            (empty)
+    §93-94    𓈖            (empty)
+    §109-110  𓈖            (empty)
+    §114      𓈖            (empty)
+    §118-119  𓈖            (empty)
+    §135-136  𓈖            (empty)
+    §140-142  𓈖            (empty)
+    §146-147  𓈖            (empty)
+    §152      𓈖            (empty)
+    §172-173  𓈖            (empty)
+    §185-186  𓈖            (empty)
+    §188      𓈖            (empty)
+PENDING  §60-61    ḥr  NOUN:M.SG  (face)  group reads ḥv́r
+PENDING  §112      ḥr  NOUN:M.SG  (face)  group reads ḥv́r
+PENDING  §58-59    pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §61-62    pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §89-91    pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §152      pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §159-160  pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §172-173  pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §186-187  pw  COP  (1. this, this one (masc.); 2. is = pw-copula)  group reads pv́wwv
+PENDING  §70-71    ḏd  VERB:INF  (to say, to tell, to speak)  group reads ḏv́dv
+PENDING  §125      sḏd  VERB:PROS  (to recount)  group reads sv́ḏdv
+PENDING  §139      sḏd  VERB:PROS  (to recount)  group reads sv́ḏdv
+PENDING  §142-143  sḏd  VERB:PROS  (to recount)  group reads sv́ḏdv
+CONFLICT .kwj  .STAT-1SG  (I (stative))  variants: .kv, .kwj
+    §23-24    𓎡𓅱𓀀          .kwj
+    §24-27    𓎡𓅱𓀀          .kv
+    §39-41    𓎡𓅱𓀀          (empty)
+    §41       𓎡𓀀𓏲          (empty)
+    §42-44    𓎡𓅱𓀀          (empty)
+    §57-58    𓎡𓅱𓀀          (empty)
+    §79-80    𓎡𓅱𓀀          (empty)
+    §89-91    𓎡𓅱𓀀          (empty)
+    §109-110  𓎡𓅱𓀀          (empty)
+    §131      𓎡𓏲𓀀          (empty)
+    §137      𓎡𓏲𓀀          (empty)
+    §155      𓎡𓏲𓀀          (empty)
+    §169-170  𓎡𓅱𓀀          (empty)
+    §174      𓎡𓅱𓀀          (empty)
+    §177      𓎡𓅱𓀀          (empty)
+    §178-179  𓎡𓅱𓀀          (empty)
+CONFLICT r  PREP  (1. to, toward, at; 2. until; 3. in order to; 4. more than; 5. as, as for, concerning; 6. will, going to (be as) = r predicate of future)  variants: r, vr
+    §23-24    𓂋            r
+    §24-27    𓂋            vr
+    §29-30    𓂋            r
+    §39-41    𓂋            (empty)
+    §46       𓂋            (empty)
+    §53-54    𓂋            (empty)
+    §63-64    𓂋            (empty)
+    §67       𓂋            (empty)
+    §70-71    𓂋            (empty)
+    §77-78    𓂋            (empty)
+    §81       𓂋            (empty)
+    §84-85    𓂋            (empty)
+    §89-91    𓂋            (empty)
+    §96-97    𓂋            (empty)
+    §99-100   𓂋            (empty)
+    §109-110  𓂋            (empty)
+    §114      𓂋            (empty)
+    §117-118  𓂋            (empty)
+    §118-119  𓂋            (empty)
+    §119-120  𓂋            (empty)
+    §122      𓂋            (empty)
+    §134      𓂋            (empty)
+    §153      𓂋            (empty)
+    §158      𓂋            (empty)
+    §166      𓂋            (empty)
+    §166-167  𓂋            (empty)
+    §167-168  𓂋            (empty)
+    §167-168  𓂋            (empty)
+    §169-170  𓂋            (empty)
+    §172-173  𓂋            (empty)
+    §173-174  𓂋            (empty)
+    §177      𓂋            (empty)
+    §186-187  𓂋            (empty)
+PENDING  §139      jti  NOUN:M.SG  (sovereign)  group reads jti
+PENDING  §172-173  jti  NOUN:M.SG  (sovereign)  group reads jti
+PENDING  §174      jti  NOUN:M.SG  (sovereign)  group reads jti
+PENDING  §33-34    wꜢḏ-wr  NOUN:M.SG  (sea)  group reads wvꜢv́ḏ-wv(r)
+PENDING  §39-41    wꜢḏ-wr  NOUN:M.SG  (sea)  group reads wvꜢv́ḏ-wv(r)
+PENDING  §58-59    wꜢḏ-wr  NOUN:M.SG  (sea)  group reads wvꜢv́ḏ-wv(r)
+PENDING  §84-85    wꜢḏ-wr  NOUN:M.SG  (sea)  group reads wvꜢv́ḏ-wv(r)
+PENDING  §102      wꜢḏ-wr  NOUN:M.SG  (sea)  group reads wvꜢv́ḏ-wv(r)
+PENDING  §109-110  wꜢḏ-wr  NOUN:M.SG  (sea)  group reads wvꜢv́ḏ-wv(r)
+PENDING  §37-38    dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §89-91    dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §106      dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §154-155  dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §166      dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §169-170  dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §170-171  dp.t  NOUN:F.SG  (ship)  group reads dv́p.vt nv́.t
+PENDING  §35-36    n.t  REL:F.SG  (of (fem.))  group reads n.t
+PENDING  §89-91    n.t  REL:F.SG  (of (fem.))  group reads n.t
+PENDING  §104-105  n.t  REL:F.SG  (of (fem.))  group reads n.t
+CONFLICT mḥ  NOUN:M.SG  (cubit)  variants: mv́ḥ, mḥ
+    §24-27    𓎔𓂝           mḥ
+    §24-27    𓎔𓂝           mv́ḥ
+    §35-36    𓎔𓂝           (empty)
+    §62-63    𓎔𓂝           (empty)
+    §63-64    𓎔𓂝           (empty)
+    §89-91    𓎔𓂝           (empty)
+    §89-91    𓎔𓂝           (empty)
+    §104-105  𓎔𓂝           (empty)
+PENDING  §89-91    120  120  (120)  group reads 120
+PENDING  §93-94    120  120  (120)  group reads 120
+PENDING  §89-91    Ꜣw  NOUN:M.SG  (length)  group reads Ꜣw
+CONFLICT =s  PROP-SFX:3SG.F  (she/it (suffix))  variants: =s, =vs
+    §24-27    𓋴            =s
+    §24-27    𓋴            =vs
+    §89-91    𓋴            (empty)
+    §89-91    𓋴            (empty)
+PENDING  §89-91    40  40  (40)  group reads hvmv́
+PENDING  §89-91    sḫw  NOUN:M.SG  (width)  group reads wásḫ
+PENDING  §93-94    sqd  NOUN:M.SG  (sailor, crew of sailors)  group reads sqd
+PENDING  §35-36    jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §38-39    jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §79-80    jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §93-94    jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §104-105  jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §107-108  jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §121      jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §126-127  jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §135-136  jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §140-142  jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §149      jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §159-160  jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §172      jm  PREP  (1. in, at, on; 2. from; 3. by; 4. made of; 5. as, being as (m predicate); 6. according to; 7. with (e.g. *filled with something*, not *with* = *together with*), counting also)  group reads jm
+PENDING  §38-39    =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §50       =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §93-94    =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §107-108  =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §121      =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §156      =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §172      =s  PRON-SFX:3SG.F  (she/it (suffix))  group reads =s
+PENDING  §93-94    km.t  NOUN:F.SG  (Egypt)  group reads Kv’m.t
+PENDING  §146-147  km.t  NOUN:F.SG  (Egypt)  group reads Kv’m.t
+PENDING  §95       mꜢ  VERB:PROS  (to see, to look at)  group reads mꜢ
+PENDING  §95       mꜢ  VERB:PROS  (to see, to look at)  group reads mꜢ
+PENDING  §134      mꜢ  VERB:PROS  (to see, to look at)  group reads mꜢ
+PENDING  §153-154  mꜢ  VERB:PROS  (to see, to look at)  group reads mꜢ
+PENDING  §158-159  mꜢ  VERB:PROS  (to see, to look at)  group reads mꜢ
+PENDING  §30-32    =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §95       =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §95       =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §96-97    =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §122      =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §126-127  =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §131      =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §131      =sn  PRON-SFX:3PL  (they (suffix))  group reads =sn
+PENDING  §95       p.t  NOUN:F.SG  (sky)  group reads p.t
+PENDING  §96-97    mꜥkꜢ  ADJ-PRD  (brave)  group reads mꜥkꜢ
+PENDING  §99-100   mꜥkꜢ  ADJ-PRD  (brave)  group reads mꜥkꜢ
+PENDING  §96-97    mꜢj.w  NOUN:M.PL  (lion)  group reads mꜢj.w
+
+NO VOCABULARY ENTRY (not linked):
+    §97-98 𓈖𓈙𓈖𓏭𓃩𓀜 nšnj
+    §97-98 𓆣𓂋 ḫpr
+    §127-128 𓎌𓏾 75
