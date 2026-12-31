@@ -317,7 +317,7 @@ function dialog(title, nodes) {
   const d = $("dlg");
   $("dlg-body").replaceChildren(
     el("h2", {}, title),
-    ...nodes,
+    ...nodes.filter(Boolean),
     el("div", { class: "dlg-foot" }, el("button", { onclick: () => d.close() }, "Close"))
   );
   if (!d.open) d.showModal();
@@ -371,22 +371,15 @@ function renderGroup(lid, open = false) {
       })();
 
   const rows = mem.map((m) => {
-    const sec = tokIndex.get(m.id)?.sec;
+    const sec = SEC_OF.get(m.id);
     const vin = ro(el("input", { value: m.vocal || "", placeholder: "(no vocalization)", "aria-label": "Vocalization of this form" }));
     vin.addEventListener("change", () => applyAll(lid, "vocal", vin.value.trim()));
-    const jump = el(
-      "button",
-      {
-        class: "lk-badge",
-        title: "Show this sentence",
-        onclick: () => {
-          $("dlg").close();
-          if (sec) jumpTo(sec.id);
-        },
-      },
-      sec ? labelOf(sec) : "?"
+    return el(
+      "div",
+      { class: "dlg-inst" },
+      el("div", { class: "gl-row" }, el("span", { class: "gl-g" }, m.glyph), el("span", { class: "gl-t" }, m.translit), vin),
+      sec ? attestationBlock(m, sec, false) : null
     );
-    return el("div", { class: "gl-row" }, jump, el("span", { class: "gl-g" }, m.glyph), el("span", { class: "gl-t" }, m.translit), vin);
   });
 
   if (open || $("dlg").open)
@@ -402,6 +395,30 @@ function renderGroup(lid, open = false) {
 
 /* ---------- meaning window ---------- */
 
+// An attestation shown with its whole sentence: transliterations, vocalizations, translation
+function attestationBlock(inst, sec, here) {
+  const translation = sec.paragraphs.find((p) => p.kind === "translation");
+  return el(
+    "div",
+    { class: "pop-inst" + (here ? " here" : "") },
+    el(
+      "div",
+      { class: "pop-inst-head" },
+      el("button", { class: "lk-badge", onclick: () => { closePop(); $("dlg").close(); jumpTo(sec.id); } }, labelOf(sec)),
+      here ? el("span", { class: "pop-here" }, "this form") : null,
+      el("span", { class: "pop-inst-g" }, sec.glyphs)
+    ),
+    el(
+      "div",
+      { class: "pop-verse" },
+      sec.tokens.map((x) =>
+        el("span", { class: "pop-tok" + (x === inst ? " on" : "") }, x.translit || "—", el("small", {}, x.vocal || "·"))
+      )
+    ),
+    translation ? el("div", { class: "pop-tr-line" }, translation.text) : null
+  );
+}
+
 function openPop(t, anchor, s) {
   const pop = $("pop");
   const m = meaningOf(t);
@@ -413,36 +430,7 @@ function openPop(t, anchor, s) {
       ? `${instances.length} attestations of this form (same transliteration, tags and meaning).`
       : "Only attestation: no other form has the same transliteration, tags and meaning.";
 
-  // one block per attestation: its whole verse, transliterations and vocalizations
-  const blocks = instances.map((inst) => {
-    const sec = SEC_OF.get(inst.id) || s;
-    const here = inst === t;
-    const translation = sec.paragraphs.find((p) => p.kind === "translation");
-    return el(
-      "div",
-      { class: "pop-inst" + (here ? " here" : "") },
-      el(
-        "div",
-        { class: "pop-inst-head" },
-        el("button", { class: "lk-badge", onclick: () => { closePop(); jumpTo(sec.id); } }, labelOf(sec)),
-        here ? el("span", { class: "pop-here" }, "this form") : null,
-        el("span", { class: "pop-inst-g" }, sec.glyphs)
-      ),
-      el(
-        "div",
-        { class: "pop-verse" },
-        sec.tokens.map((x) =>
-          el(
-            "span",
-            { class: "pop-tok" + (x === inst ? " on" : "") },
-            x.translit || "—",
-            el("small", {}, x.vocal || "·")
-          )
-        )
-      ),
-      translation ? el("div", { class: "pop-tr-line" }, translation.text) : null
-    );
-  });
+  const blocks = instances.map((inst) => attestationBlock(inst, SEC_OF.get(inst.id) || s, inst === t));
 
   const parts = [
     el(

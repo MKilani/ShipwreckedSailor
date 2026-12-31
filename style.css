@@ -135,3 +135,6 @@ body.locked #status { display: none !important; }
 .pop-tok.on{background:var(--hit);font-weight:600;box-shadow:0 0 0 1px var(--hit-line)}
 .pop-tok small{font-size:11px;color:var(--accent);font-weight:400}
 .pop-tr-line{font-size:13px;color:#4a443c}
+
+.dlg-inst{border-bottom:1px solid var(--line);padding:6px 0 4px}
+.dlg-inst .pop-inst{border-top:none;padding:4px 0 6px}
