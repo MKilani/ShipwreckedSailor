@@ -171,6 +171,8 @@ function computeChanges() {
     }
   }
   for (const id of origTok.keys()) if (!seen.has(id)) n++;
+  const present = new Set(DATA.sections.map((s) => s.id));
+  for (const id of origSec.keys()) if (!present.has(id)) n++; // removed by a merge
   return n;
 }
 
@@ -483,13 +485,17 @@ function renderSection(s) {
     refresh();
   });
 
+  const nxt = DATA.sections[DATA.sections.indexOf(s) + 1];
   node.append(
     el(
       "header",
       { class: "sent-head" },
       el("span", { class: "lbl", title: s.variant > 1 ? "Repeated sentence number: alternative version" : "" }, labelOf(s)),
       glyph,
-      badge
+      badge,
+      nxt
+        ? el("button", { class: "struct", title: "Merge this verse with the next one", onclick: () => mergeWithNext(s) }, `merge with ${nxt.label} ⤵`)
+        : null
     )
   );
 
@@ -536,6 +542,16 @@ function renderSection(s) {
 function renderToken(s, t) {
   const card = el("div", { class: "tok" });
 
+  const cut = el(
+    "button",
+    {
+      class: "cut struct",
+      title: "Start a new verse at this form (the form and the ones after it move to a new verse)",
+      "aria-label": "Split the verse before this form",
+      onclick: () => splitBefore(s, s.tokens.indexOf(t)),
+    },
+    "✂"
+  );
   const del = el(
     "button",
     {
@@ -594,7 +610,7 @@ function renderToken(s, t) {
   });
 
   const foot = el("div", { class: "lk" });
-  card.append(del, field("f-g", "glyph", "hieroglyphs"), field("f-tr", "translit", "transliteration"), field("f-vo", "vocal", "vocalization"), gl, tg, ex, foot);
+  card.append(del, cut, field("f-g", "glyph", "hieroglyphs"), field("f-tr", "translit", "transliteration"), field("f-vo", "vocal", "vocalization"), gl, tg, ex, foot);
   tokIndex.set(t.id, { tok: t, sec: s, card, foot, gl });
   return card;
 }
@@ -872,6 +888,83 @@ function updateTagChips() {
   );
 }
 
+/* ---------- split and merge verses ---------- */
+
+function uniqueSectionId(base) {
+  const ids = new Set(DATA.sections.map((s) => s.id));
+  let n = 1;
+  while (ids.has(`${base}_s${n}`)) n++;
+  return `${base}_s${n}`;
+}
+
+// split before token index idx: the form and all later forms go to a new verse
+function splitBefore(s, idx) {
+  if (LOCKED || idx <= 0 || idx >= s.tokens.length) return;
+  const kept = s.tokens.slice(0, idx);
+  const moved = s.tokens.slice(idx);
+  const keptG = new Set(kept.map((t) => gkey(t.glyph)));
+  const movedG = new Set(moved.map((t) => gkey(t.glyph)));
+
+  // vocabulary entries follow their forms; an entry used by both parts is copied to both
+  const firstParas = [], secondParas = [];
+  for (const p of s.paragraphs) {
+    if (p.kind !== "vocabulary") {
+      firstParas.push(p);
+      continue;
+    }
+    const a = [], b = [];
+    for (const [g, mean] of parseVocab(p.text)) {
+      const k = gkey(g);
+      if (movedG.has(k) && !keptG.has(k)) b.push([g, mean]);
+      else if (keptG.has(k) && !movedG.has(k)) a.push([g, mean]);
+      else if (keptG.has(k) && movedG.has(k)) { a.push([g, mean]); b.push([g, mean]); }
+      else a.push([g, mean]);
+    }
+    const line = (list) => "Vocabulary: " + list.map(([g, mean]) => `${g} = ${mean}`).join(" ;  ") + " ;";
+    if (a.length) firstParas.push({ kind: "vocabulary", text: line(a) });
+    if (b.length) secondParas.push({ kind: "vocabulary", text: line(b) });
+  }
+  // a translation for the new verse is still to be written
+  secondParas.unshift({ kind: "translation", text: "⇒ " });
+
+  const k = DATA.sections.filter((x) => x.label.startsWith(s.label + ".")).length + 2;
+  const next = {
+    id: uniqueSectionId(s.id),
+    label: `${s.label}.${k}`,
+    variant: 1,
+    glyphs: moved.map((t) => t.glyph).join(""),
+    tokens: moved,
+    paragraphs: secondParas,
+  };
+  s.tokens = kept;
+  s.glyphs = kept.map((t) => t.glyph).join("");
+  s.paragraphs = firstParas;
+  DATA.sections.splice(DATA.sections.indexOf(s) + 1, 0, next);
+  structureChanged(next.id);
+  toast(`Split: ${labelOf(s)} keeps ${kept.length} forms, ${next.label} has ${moved.length}.`);
+}
+
+// merge a verse with the one after it (the first verse keeps its id and label)
+function mergeWithNext(s) {
+  if (LOCKED) return;
+  const i = DATA.sections.indexOf(s);
+  const nxt = DATA.sections[i + 1];
+  if (!nxt) return;
+  s.tokens = s.tokens.concat(nxt.tokens);
+  s.glyphs = [s.glyphs, nxt.glyphs].filter(Boolean).join(" ");
+  s.paragraphs = s.paragraphs.concat(nxt.paragraphs);
+  DATA.sections.splice(i + 1, 1);
+  structureChanged(s.id);
+  toast(`Merged ${labelOf(s)} with ${nxt.label}.`);
+}
+
+function structureChanged(focusId) {
+  renderMain();
+  fillJump();
+  if (focusId) jumpTo(focusId);
+  queueSave();
+}
+
 /* ---------- stress panel ---------- */
 
 // stressed syllables = combining acute accents (U+0301) in the vocalization
@@ -922,10 +1015,16 @@ function jumpTo(sid) {
   setTimeout(() => node.classList.remove("flash"), 1500);
 }
 
+function fillJump() {
+  $("jump").replaceChildren(
+    el("option", { value: "" }, "choose a sentence…"),
+    ...DATA.sections.map((s) => el("option", { value: s.id }, labelOf(s)))
+  );
+}
+
 function populateJump() {
-  const sel = $("jump");
-  for (const s of DATA.sections) sel.append(el("option", { value: s.id }, labelOf(s)));
-  sel.addEventListener("change", (e) => {
+  fillJump();
+  $("jump").addEventListener("change", (e) => {
     if (e.target.value) jumpTo(e.target.value);
     e.target.value = "";
   });

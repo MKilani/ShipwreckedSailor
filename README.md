@@ -49,6 +49,13 @@ your vocalized analysis of the Shipwrecked Sailor. It runs on GitHub Pages.
   tags, the extra note line under a form, the hieroglyph line of a sentence,
   translations, vocabulary and notes. Add or delete forms and notes with the
   dashed buttons. Edited forms turn green.
+- **Split and merge verses**:
+  - ✂ on a form (top-left corner of its card) starts a new verse at that form. The form
+    and every form after it move to the new verse, labelled e.g. `§1.2`. Each vocabulary
+    entry moves with its forms, so meanings and links are kept. The new verse gets an
+    empty translation line to fill in. Glyph headings are rebuilt from the forms.
+  - *merge with §x ⤵* on a verse header joins it to the verse that follows. The first
+    verse keeps its label; translations, vocabulary and notes of both are kept in order.
 - **Stress count** (top bar): switches the right panel to a list of all verses in order,
   each with the number of stressed syllables (acute accents ́ in the vocalization) and
   how many of its forms are still unvocalized. Click a verse to go to it; click
